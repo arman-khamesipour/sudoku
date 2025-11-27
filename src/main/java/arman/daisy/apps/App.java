@@ -24,9 +24,22 @@ public class App {
         System.out.println("║     🚀 Program Starting...         ║");
         System.out.println("╚════════════════════════════════════╝");
 
-        System.out.println("Reading input file");
-        int[][] matrix = CSVMatrixReader.readCSVToIntMatrix("input.csv");
-        System.out.println("intput file processed");
+        int[][] matrix;
+        
+        if (args.length > 0) {
+            // Single-line puzzle string passed as argument
+            String puzzleString = args[0];
+            System.out.println("Reading puzzle from command line argument");
+            System.out.println("Input: " + puzzleString);
+            matrix = CSVMatrixReader.parseSingleLine(puzzleString);
+            System.out.println("Puzzle string processed");
+        } else {
+            // Fall back to CSV file
+            System.out.println("Reading input file");
+            matrix = CSVMatrixReader.readCSVToIntMatrix("input.csv");
+            System.out.println("Input file processed");
+        }
+        
         System.out.println("Integer Matrix:");
         System.out.println("transforming input to node matrix");
         

@@ -9,6 +9,46 @@ import java.util.List;
 
 public class CSVMatrixReader {
     
+    /**
+     * Parse a single line difficulty (An example: qqwing.com/generate.html)
+     * Uses digits 1-9 for values, and '.' or '0' for empty cells.
+     * Example: 
+     * mvn exec:java -Dexec.args="........5........8...6.9.4.74.8..2..2.1.6....89.7.5..1...41..8...........57....62"
+     */
+    public static int[][] parseSingleLine(String puzzleString) {
+        if (puzzleString != null) {
+            puzzleString = puzzleString.replaceAll("\\s+", ""); // Strip all whitespace
+        }
+        
+        if (puzzleString == null || puzzleString.length() != 81) {
+            throw new IllegalArgumentException(
+                "Puzzle string must be exactly 81 characters. Got: " + 
+                (puzzleString == null ? "null" : puzzleString.length())
+            );
+        }
+        
+        int[][] matrix = new int[9][9];
+        
+        for (int i = 0; i < 81; i++) {
+            char c = puzzleString.charAt(i);
+            int row = i / 9;
+            int col = i % 9;
+            
+            if (c == '.' || c == '0') {
+                matrix[row][col] = 0;
+            } else if (c >= '1' && c <= '9') {
+                matrix[row][col] = c - '0';
+            } else {
+                throw new IllegalArgumentException(
+                    "Invalid character '" + c + "' at position " + i + 
+                    ". Use digits 1-9 or '.' for empty cells."
+                );
+            }
+        }
+        
+        return matrix;
+    }
+    
     public static String[][] readCSVToMatrix(String fileName) {
         List<String[]> rows = new ArrayList<>();
         
